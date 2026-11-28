@@ -50,6 +50,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".telemetry.TelemetryActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+
         <service
             android:name=".obd.ObdConnectionService"
             android:exported="false"

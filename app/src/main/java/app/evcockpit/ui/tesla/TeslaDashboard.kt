@@ -46,6 +46,7 @@ import app.evcockpit.ui.OnlineMap
 
 enum class TeslaAction(val title: String, val symbol: String) {
     ROTA("Rota", "⌖"),
+    TELEMETRI("Telemetri", "↗"),
     PLAN("Plan", "⚡"),
     MEDYA("Medya", "♫"),
     VIDEO("Yolcu video", "▶"),
@@ -268,6 +269,7 @@ fun MapHero(
                 }
             }
         }
+        if (route != null) RouteElevationStrip(route, position?.remainingMeters)
         if (next != null) NextStopBar(next, onClick = {
             selectedStation = next.charger
         })
