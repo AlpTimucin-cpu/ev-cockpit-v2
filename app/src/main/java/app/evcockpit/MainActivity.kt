@@ -256,6 +256,19 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
                 },
                 onAction = { action ->
                     when (action) {
+                        TeslaAction.TELEMETRI -> {
+                            val intent = Intent(context, app.evcockpit.telemetry.TelemetryActivity::class.java)
+                            intent.putExtra("cap", vehicleProfile.capacityAtSohKwh)
+                            socReading.pct?.takeUnless { state.demo }?.let {
+                                intent.putExtra("soc", it)
+                                intent.putExtra("socSource", socReading.source)
+                            }
+                            navState.route?.geometry?.let { line ->
+                                line.firstOrNull()?.let { intent.putExtra("from", "${it.latitude},${it.longitude}") }
+                                line.lastOrNull()?.let { intent.putExtra("to", "${it.latitude},${it.longitude}") }
+                            }
+                            context.startActivity(intent)
+                        }
                         TeslaAction.ROTA -> tab = 2
                         TeslaAction.PLAN -> tab = 3
                         TeslaAction.MEDYA, TeslaAction.VIDEO -> tab = 4
