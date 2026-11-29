@@ -26,7 +26,11 @@ class SingleMapHostSourceTest {
             .flatMap { file ->
                 file.readLines().withIndex()
                     .filter { expression.containsMatchIn(it.value) }
-                    .map { line -> "${file.relativeTo(root).path}:${line.index + 1}" }
+                    .map { line ->
+                        // Normalize path separator for cross-platform comparison
+                        val relPath = file.relativeTo(root).path.replace(File.separator, "/")
+                        "$relPath:${line.index + 1}"
+                    }
             }
             .toList()
 
