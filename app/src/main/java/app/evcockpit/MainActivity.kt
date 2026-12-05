@@ -1,4 +1,4 @@
-package app.evcockpit
+﻿package app.evcockpit
 
 import android.Manifest
 import android.content.Intent
@@ -71,6 +71,7 @@ import app.evcockpit.ui.ObdTestScreen
 import app.evcockpit.ui.RouteSettingsScreen
 import app.evcockpit.ui.CockpitTheme
 import app.evcockpit.ui.CockpitTabs
+import app.evcockpit.ui.MolaTabScreen
 import app.evcockpit.ui.DisplayPreferences
 import kotlinx.coroutines.launch
 
@@ -291,7 +292,7 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
                             }
                             ObdLogShare.launch(context, path)
                         } catch (error: Exception) {
-                            shareError = "Test raporu dışa aktarılamadı: " +
+                            shareError = "Test raporu dÄ±ÅŸa aktarÄ±lamadÄ±: " +
                                 error.javaClass.simpleName
                         }
                     }
@@ -300,10 +301,10 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
                     shareError = null
                     try {
                         if (!ObdLogShare.launch(context, diagnosisPath)) {
-                            shareError = "Tanı logu bulunamadı."
+                            shareError = "TanÄ± logu bulunamadÄ±."
                         }
                     } catch (error: Exception) {
-                        shareError = "Tanı logu paylaşılamadı: " +
+                        shareError = "TanÄ± logu paylaÅŸÄ±lamadÄ±: " +
                             error.javaClass.simpleName
                     }
                 },
@@ -313,10 +314,10 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
                     shareError = null
                     try {
                         if (!ObdLogShare.launch(context, logPath)) {
-                            shareError = "Paylaşılacak kayıt henüz oluşturulmadı."
+                            shareError = "PaylaÅŸÄ±lacak kayÄ±t henÃ¼z oluÅŸturulmadÄ±."
                         }
                     } catch (error: Exception) {
-                        shareError = "Kayıt paylaşılamadı: ${error.message ?: "Bilinmeyen hata"}"
+                        shareError = "KayÄ±t paylaÅŸÄ±lamadÄ±: ${error.message ?: "Bilinmeyen hata"}"
                     }
                 },
                 onOpenBluetoothSettings = {
@@ -324,7 +325,7 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
                     try {
                         context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                     } catch (error: Exception) {
-                        shareError = "Bluetooth ayarları açılamadı: ${error.message ?: "Bilinmeyen hata"}"
+                        shareError = "Bluetooth ayarlarÄ± aÃ§Ä±lamadÄ±: ${error.message ?: "Bilinmeyen hata"}"
                     }
                 },
             )
@@ -369,7 +370,8 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
                     gpsFresh = gpsFresh).kmh,
                 onSelectDestination = navVm::selectDestination,
             )
-            else -> RouteSettingsScreen(
+                6 -> MolaTabScreen()
+    
                 gps = gps,
                 darkTheme = darkTheme,
                 keepScreenOn = keepScreenOn,
@@ -399,3 +401,4 @@ private fun App(vm: ObdViewModel, navVm: NavigationViewModel,
     }
 
 }
+
